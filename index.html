@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TheEssayBot (Single File)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; padding: 20px; }
+    .title { font-weight: 800; font-size: 2rem; text-align: center; margin-bottom: 20px; }
+    .btn { padding: 10px 16px; border-radius: 8px; border: none; background: #4f8cff; color: white; font-weight: 700; cursor: pointer; }
+    .card { background: white; border-radius: 12px; padding: 20px; max-width: 600px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+    .input { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .feedback { margin-top: 20px; padding: 15px; background: #f1f5f9; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">TheEssayBot Preview</div>
+    <input class="input" id="collegeText" placeholder="College name" />
+    <textarea class="input" id="essay" rows="6" placeholder="Paste your essay here..."></textarea>
+    <button class="btn" onclick="showFeedback()">Get Feedback</button>
+    <div id="feedbackBox" class="feedback" style="display:none;"></div>
+  </div>
+  <script>
+    function showFeedback(){
+      const college = document.getElementById('collegeText').value.trim();
+      const essay = document.getElementById('essay').value.trim();
+      const box = document.getElementById('feedbackBox');
+      if(!college || !essay){
+        box.innerHTML = "Please enter a college and essay text first.";
+      } else {
+        const words = essay.split(/\s+/).length;
+        box.innerHTML = "<b>College:</b> " + college + "<br>Essay length: " + words + " words.<br><br>Full AI feedback will appear here after hooking up the API.";
+      }
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
